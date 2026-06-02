@@ -90,6 +90,10 @@ declare module 'virtual:starlight/components/ThemeSelect' {
 	const ThemeSelect: typeof import('./components/ThemeSelect.astro').default;
 	export default ThemeSelect;
 }
+declare module 'virtual:starlight/components/VersionSelect' {
+	const VersionSelect: typeof import('./components/VersionSelect.astro').default;
+	export default VersionSelect;
+}
 
 declare module 'virtual:starlight/components/Head' {
 	const Head: typeof import('./components/Head.astro').default;

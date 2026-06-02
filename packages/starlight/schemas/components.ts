@@ -26,6 +26,7 @@ export function ComponentConfigSchema() {
 			 */
 			ThemeProvider: z.string().default('@astrojs/starlight/components/ThemeProvider.astro'),
 
+			VersionProvider: z.string().default('@astrojs/starlight/components/VersionProvider.astro'),
 			/*
 			BODY ----------------------------------------------------------------------------------------
 			*/
@@ -109,6 +110,12 @@ export function ComponentConfigSchema() {
 			 * @see {@link https://github.com/withastro/starlight/blob/main/packages/starlight/components/ThemeSelect.astro `ThemeSelect` default implementation}
 			 */
 			ThemeSelect: z.string().default('@astrojs/starlight/components/ThemeSelect.astro'),
+			/**
+			 * Component rendered in the site header that allows users to select their preferred color scheme.
+			 *
+			 * @see {@link https://github.com/withastro/starlight/blob/main/packages/starlight/components/VersionSelect.astro `VersionSelect` default implementation}
+			 */
+			VersionSelect: z.string().default('@astrojs/starlight/components/VersionSelect.astro'),
 			/**
 			 * Component rendered in the site header that allows users to switch to a different language.
 			 *

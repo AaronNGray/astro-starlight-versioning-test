@@ -1,0 +1,31 @@
+---
+---
+
+{/* This is intentionally inlined to avoid FOUC. */}
+<script is:inline>
+	window.StarlightVersionProvider = (() => {
+		const storedVersion =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-version');
+		const version = '0.0.0';
+		document.documentElement.dataset.version = version;
+		return {
+			updatePickers(version = storedVersion || 'latest') {
+				document.querySelectorAll('starlight-version-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = version;
+					/** @type {HTMLTemplateElement | null} */
+/*
+					const tmpl = document.querySelector(`#version-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + version);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+*/
+				});
+			},
+		};
+	})();
+</script>

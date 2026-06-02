@@ -68,6 +68,10 @@ export default defineConfig({
 				},
 			],
 			customCss: ['./src/assets/landing.css'],
+			components: {
+				ThemeSelect: 'virtual:starlight/components/ThemeSelect.astro',
+				VersionSelect: 'virtual:starlight/components/VersionSelect.astro',
+			},
 			locales,
 			sidebar: [
 				{

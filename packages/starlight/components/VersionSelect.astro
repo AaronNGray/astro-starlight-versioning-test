@@ -1,0 +1,67 @@
+---
+import Select from './Select.astro';
+---
+
+<starlight-version-select>
+	{/* TODO: Can we give this select a width that works well for each language’s strings? */}
+	<Select
+		icon="laptop"
+		label={Astro.locals.t('themeSelect.accessibleLabel')}
+		options={[
+			{ label: Astro.locals.t('themeSelect.dark'), selected: false, value: 'dark' },
+			{ label: Astro.locals.t('themeSelect.light'), selected: false, value: 'light' },
+			{ label: Astro.locals.t('themeSelect.auto'), selected: true, value: 'auto' },
+		]}
+		width="6.25em"
+	/>
+</starlight-version-select>
+
+{/* Inlined to avoid FOUC. Uses global scope from `VersionProvider.astro` */}
+<script is:inline>
+	StarlightVersionProvider.updatePickers();
+</script>
+
+<script>
+	type Version = 'latest' | 'stable' | 'beta' | 'alpha' | '0.0.0';
+
+	/** Key in `localStorage` to store version preference at. */
+	const storageKey = 'starlight-version';
+
+	/** Get a typesafe version string from any JS value (unknown values are coerced to `'auto'`). */
+	const parseVersion = (version: unknown): Version =>
+		version === 'alpha' || version === 'beta' || version === 'stable' ? version : 'latest';
+
+	/** Load the user’s preference from `localStorage`. */
+	const loadVersion = (): Version =>
+		parseVersion(typeof localStorage !== 'undefined' && localStorage.getItem(storageKey));
+
+	/** Store the user’s preference in `localStorage`. */
+	function storeVersion(version: Version): void {
+		if (typeof localStorage !== 'undefined') {
+			localStorage.setItem(storageKey, parseVersion(version));
+		}
+	}
+
+	/** Get the preferred system color scheme. */
+	const getPreferredVersionScheme = (): Version => 'latest';
+
+	/** Update select menu UI, document theme, and local storage state. */
+	function onVersionChange(version: Version): void {
+		StarlightVersionProvider.updatePickers(version);
+		document.documentElement.dataset.version = version === 'latest' ? getPreferredVersionScheme() : version;
+		storeVersion(version);
+	}
+
+	class StarlightVersionSelect extends HTMLElement {
+		constructor() {
+			super();
+			onVersionChange(loadVersion());
+			this.querySelector('select')?.addEventListener('change', (e) => {
+				if (e.currentTarget instanceof HTMLSelectElement) {
+					onVersionChange(parseVersion(e.currentTarget.value));
+				}
+			});
+		}
+	}
+	customElements.define('starlight-version-select', StarlightVersionSelect);
+</script>
